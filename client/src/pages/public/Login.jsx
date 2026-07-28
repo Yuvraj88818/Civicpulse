@@ -29,8 +29,6 @@ const Login = () => {
     }
   };
 
-  };
-
   return (
     <div className="max-w-md mx-auto py-8">
       <div className="glass-panel p-8 rounded-2xl shadow-2xl space-y-6">
