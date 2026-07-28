@@ -29,7 +29,18 @@ const Login = () => {
     }
   };
 
+  };
 
+  return (
+    <div className="max-w-md mx-auto py-8">
+      <div className="glass-panel p-8 rounded-2xl shadow-2xl space-y-6">
+        <div className="text-center space-y-2">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
+            <LogIn className="w-6 h-6" />
+          </div>
+          <h2 className="text-2xl font-bold text-slate-100">Sign In to CivicPulse</h2>
+          <p className="text-xs text-slate-400">Access citizen services or municipal administration portal</p>
+        </div>
 
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
