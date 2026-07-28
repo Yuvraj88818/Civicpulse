@@ -18,24 +18,6 @@ const Home = () => {
 
   return (
     <div className="space-y-16 py-4">
-      {/* Demo Credentials Quick Box */}
-      <div className="glass-panel border-indigo-500/30 bg-indigo-950/20 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-400">
-            <KeyRound className="w-5 h-5" />
-          </div>
-          <div>
-            <h4 className="text-sm font-semibold text-slate-100">Live Demo Quick Access Credentials</h4>
-            <p className="text-xs text-slate-400">
-              Admin: <code className="text-indigo-300 font-mono">admin@civicpulse.gov</code> / <code className="text-indigo-300 font-mono">admin123</code> | 
-              Citizen: <code className="text-indigo-300 font-mono font-bold">john.doe@example.com</code> / <code className="text-indigo-300 font-mono font-bold">citizen123</code>
-            </p>
-          </div>
-        </div>
-        <Link to="/login" className="btn-secondary py-1.5 px-4 text-xs shrink-0">
-          Try Live Demo
-        </Link>
-      </div>
 
       {/* Hero Section */}
       <div className="relative text-center max-w-4xl mx-auto space-y-6 pt-4">
