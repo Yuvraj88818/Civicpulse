@@ -4,7 +4,7 @@ CivicPulse is a full-stack web application designed to bridge the gap between ci
 
 This project was built to demonstrate proficiency in modern web development, API security, and database management.
 
-## 🚀 Features
+##  Features
 
 ### For Citizens
 * **Secure Authentication**: Register and login securely using JWT.
@@ -18,7 +18,7 @@ This project was built to demonstrate proficiency in modern web development, API
 * **Action Hub**: Update complaint statuses, assign priorities, and communicate official responses directly to citizens.
 * **Data Export**: 1-click CSV generation for official records.
 
-## 💻 Tech Stack
+##  Tech Stack
 
 **Frontend:**
 * React.js (v18)
@@ -40,7 +40,7 @@ This project was built to demonstrate proficiency in modern web development, API
 * Helmet, Express-Rate-Limit, HPP, Express-Mongo-Sanitize
 * Configured for Vercel (Frontend) and Render (Backend)
 
-## 🛠️ Local Development Setup
+##  Local Development Setup
 
 ### Prerequisites
 * Node.js (v18 or higher)
@@ -83,7 +83,7 @@ npm run dev
 ```
 Visit `http://localhost:3000` in your browser.
 
-## 🔒 Security Implementations
+##  Security Implementations
 This application includes industry-standard security measures:
 * **Helmet** to set secure HTTP headers.
 * **Rate Limiting** to prevent brute-force and DDoS attacks.
@@ -91,5 +91,3 @@ This application includes industry-standard security measures:
 * **HTTP Parameter Pollution Protection** via `hpp`.
 * **Strict CORS policies** tied to environment variables.
 
-## 📄 License
-This project is open-source and available under the MIT License.
