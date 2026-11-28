@@ -1,8 +1,9 @@
 const app = require('./app');
 const connectDB = require('./config/db');
+const { seedIfEmpty } = require('./utils/seedData');
 
-// Connect to MongoDB
-connectDB();
+// Connect to MongoDB and auto-seed demo data if database is empty
+connectDB().then(() => seedIfEmpty());
 
 const PORT = process.env.PORT || 5000;
 
