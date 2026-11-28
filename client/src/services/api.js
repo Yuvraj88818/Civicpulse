@@ -1,7 +1,18 @@
 import axios from 'axios';
 
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+const backendOrigin = rawApiUrl
+  ? rawApiUrl.replace(/\/+$/, '').replace(/\/api$/, '')
+  : '';
+
+export const getAssetUrl = (path) => {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  return backendOrigin ? `${backendOrigin}${path.startsWith('/') ? '' : '/'}${path}` : path;
+};
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: backendOrigin ? `${backendOrigin}/api` : '/api',
   headers: {
     'Content-Type': 'application/json'
   }

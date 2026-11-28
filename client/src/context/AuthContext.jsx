@@ -52,7 +52,11 @@ export const AuthProvider = ({ children }) => {
       addToast(`Welcome back, ${userData.name}!`, 'success');
       return userData;
     } catch (error) {
-      const msg = error.response?.data?.message || 'Login failed. Check your credentials.';
+      const msg =
+        error.response?.data?.message ||
+        (!error.response
+          ? 'Cannot reach the server. If the backend is waking up on Render, please wait 30 seconds and try again.'
+          : 'Login failed. Check your credentials.');
       addToast(msg, 'error');
       throw new Error(msg);
     }
@@ -72,7 +76,11 @@ export const AuthProvider = ({ children }) => {
       addToast('Account registered successfully!', 'success');
       return userData;
     } catch (error) {
-      const msg = error.response?.data?.message || 'Registration failed.';
+      const msg =
+        error.response?.data?.message ||
+        (!error.response
+          ? 'Cannot reach the server. If the backend is waking up on Render, please wait 30 seconds and try again.'
+          : 'Registration failed.');
       addToast(msg, 'error');
       throw new Error(msg);
     }

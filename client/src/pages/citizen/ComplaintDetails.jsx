@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import api from '../../services/api';
+import api, { getAssetUrl } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import Spinner from '../../components/common/Spinner';
 import StatusBadge from '../../components/common/StatusBadge';
@@ -120,7 +120,7 @@ const ComplaintDetails = () => {
                 onClick={() => setImageModalOpen(true)}
               >
                 <img 
-                  src={complaint.image} 
+                  src={getAssetUrl(complaint.image)} 
                   alt="Evidence" 
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 />
@@ -150,7 +150,7 @@ const ComplaintDetails = () => {
           maxWidth="max-w-4xl"
         >
           <div className="flex justify-center">
-            <img src={complaint.image} alt="Evidence Full" className="max-w-full max-h-[70vh] rounded-lg object-contain" />
+            <img src={getAssetUrl(complaint.image)} alt="Evidence Full" className="max-w-full max-h-[70vh] rounded-lg object-contain" />
           </div>
         </Modal>
       )}

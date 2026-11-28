@@ -8,6 +8,10 @@ const registerUser = async (req, res, next) => {
   try {
     const { name, email, password, role, phone, address } = req.body;
 
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, message: 'Please provide name, email, and password' });
+    }
+
     // Check if user exists
     const userExists = await User.findOne({ email: email.toLowerCase() });
     if (userExists) {

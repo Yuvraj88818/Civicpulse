@@ -15,18 +15,40 @@ dotenv.config();
 
 const app = express();
 
+// Trust reverse proxy (Render / Vercel) so express-rate-limit reads client IP accurately
+app.set('trust proxy', 1);
+
 // Middleware
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const mongoSanitize = require('express-mongo-sanitize');
 
-app.use(helmet()); // Set security HTTP headers
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' }
+})); // Set security HTTP headers
 
-// Enable CORS securely (allows specific origins in production if CLIENT_URL is set)
+// Normalize configured client origins and allow Vercel / local dev origins cleanly
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const cleanOrigin = origin.replace(/\/+$/, '');
+    if (
+      allowedOrigins.length === 0 ||
+      allowedOrigins.includes(cleanOrigin) ||
+      /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(cleanOrigin) ||
+      /^http:\/\/localhost:\d+$/.test(cleanOrigin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS policy blocked origin: ${origin}`));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   credentials: true
 }));
 
