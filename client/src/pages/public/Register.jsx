@@ -66,7 +66,6 @@ const Register = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="John Doe"
                   className="input-field pl-9"
                 />
               </div>
@@ -82,7 +81,6 @@ const Register = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="name@example.com"
                   className="input-field pl-9"
                 />
               </div>
@@ -101,7 +99,6 @@ const Register = () => {
                   minLength={6}
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="••••••••"
                   className="input-field pl-9"
                 />
               </div>
@@ -117,7 +114,6 @@ const Register = () => {
                   required
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="••••••••"
                   className={`input-field pl-9 ${passwordError ? 'border-rose-500 ring-1 ring-rose-500' : ''}`}
                 />
               </div>
@@ -135,7 +131,6 @@ const Register = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+1 (555) 000-0000"
                   className="input-field pl-9"
                 />
               </div>
@@ -150,7 +145,6 @@ const Register = () => {
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  placeholder="123 Main St, Apt 4B"
                   className="input-field pl-9"
                 />
               </div>
